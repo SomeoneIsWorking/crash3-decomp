@@ -55,6 +55,45 @@ the map together, and the port adopts it when its constants are generated (psx-c
 | `0x800691FC` | `LoaderPollLoadingFrames` | data | `entry/facts.cpp kLoaderPoll.loadingFrames` |
 | `0x8006C4D8` | `FrameSceneTable` | data | `entry/facts.cpp kFrame.sceneTable` |
 
+## Draw replay names
+
+The draw replay's routines and words (`docs/notes/frame-loop.md`), named as Crash 2's map names the same routine
+where it has one; the morph draw steps are the object draw-step table's odd entries in order.
+
+| address | added as | kind | port source |
+|---|---|---|---|
+| `0x80011FC0` | `Sys_BeforeDrawObjects` | func | `entry/facts.cpp kReplay.sampleStub` |
+| `0x8001660C` | `Gfx_ResetFrame` | func | `entry/facts.cpp kReplay.resetFrame` |
+| `0x800176A0` | `Gfx_DrawFade` | func | `entry/facts.cpp kReplay.drawFade` |
+| `0x80018A54` | `Gfx_UpdateView` | func | `entry/facts.cpp kReplay.updateView` |
+| `0x80019A38` | `Obj_ForEachList` | func | `entry/facts.cpp kReplay.objForEachList` |
+| `0x8001B0BC` | `Obj_FetchPose` | func | `entry/facts.cpp kPoses.fetchPose` |
+| `0x8001B7A0` | `Gfx_QueueObject` | func | `entry/facts.cpp kReplay.queueObject` |
+| `0x8001D16C` | `Obj_UpdateAll` | func | `entry/facts.cpp kReplay.objUpdateAll` |
+| `0x8001D674` | `Obj_Update` | func | `entry/facts.cpp kReplay.objUpdate` |
+| `0x80024E80` | `Cam_PreparedCut` | func | `entry/facts.cpp kCameraCuts.preparedCut` |
+| `0x80024F54` | `Cam_ZoneWalk` | func | `entry/facts.cpp kCameraCuts.zoneWalk` |
+| `0x80028A78` | `Cam_Update` | func | `docs/notes/frame-loop.md` |
+| `0x80030388` | `Sys_LoadCheckpoint` | func | `entry/facts.cpp kCameraCuts.loadCheckpoint` |
+| `0x8003D36C` | `Gfx_MorphStepA` | func | `entry/facts.cpp kPoses.reader.steps[0]` |
+| `0x8003D748` | `Gfx_MorphStepB` | func | `entry/facts.cpp kPoses.reader.steps[1]` |
+| `0x8003D788` | `Gfx_MorphStepC` | func | `entry/facts.cpp kPoses.reader.steps[2]` |
+| `0x8003D80C` | `Gfx_MorphStepD` | func | `entry/facts.cpp kPoses.reader.steps[3]` |
+| `0x8003D8F8` | `Gfx_MorphStepE` | func | `entry/facts.cpp kPoses.reader.steps[4]` |
+| `0x8003E0FC` | `Gfx_MorphReadUnlit` | func | `entry/facts.cpp kPoses.reader.unlitReader` |
+| `0x8003E39C` | `Gfx_MorphStepF` | func | `entry/facts.cpp kPoses.reader.steps[5]` |
+| `0x8003F2FC` | `Gfx_MorphStepG` | func | `entry/facts.cpp kPoses.reader.steps[6]` |
+| `0x8003F63C` | `Gfx_MorphOpenStreams` | func | `entry/facts.cpp kPoses.reader.openStreams` |
+| `0x8005C270` | `g_ObjectDrawSteps` | data | `docs/notes/frame-loop.md` |
+| `0x8005C63F` | `g_CameraCutGo` | data | `entry/facts.cpp kCameraCuts.cutGo` |
+| `0x8006087C` | `g_Paused` | data | `entry/facts.cpp kReplay.paused` |
+| `0x80060A90` | `g_Player` | data | `entry/facts.cpp kReplay.tracks.player` |
+| `0x80061A84` | `g_BuildBuffer` | data | `entry/facts.cpp kReplay.buildBuffer` |
+| `0x80065CF0` | `g_Camera` | data | `entry/facts.cpp kReplay.tracks.camera` |
+| `0x80068E9C` | `g_ObjPool` | data | `entry/facts.cpp kReplay.tracks.objectPool` |
+| `0x80068F00` | `g_ScreenShake` | data | `entry/facts.cpp kReplay.screenShake` |
+| `0x80068F1C` | `g_FrameFlags` | data | `entry/facts.cpp kReplay.frameFlags` |
+
 ## Code sites
 
 Addresses inside a function the port stops at, returns to or patches; not symbols.
@@ -68,3 +107,6 @@ Addresses inside a function the port stops at, returns to or patches; not symbol
 | `0x80016AB0` | `NativeFrameGpuUpdate + 0x47C` | `runtime.native_frame.after_first_vsync` |
 | `0x80016AD4` | `NativeFrameGpuUpdate + 0x4A0` | `runtime.native_frame.second_vsync` |
 | `0x80016ADC` | `NativeFrameGpuUpdate + 0x4A8` | `runtime.native_frame.after_vsync` |
+| `0x80011A4C` | `NativeFrameCoreLoop + 0x3E0` | `entry/facts.cpp kReplay.viewCall` |
+| `0x80011D98` | `NativeFrameCoreLoop + 0x72C` | `entry/facts.cpp kReplay.drawObjects` |
+| `0x800169EC` | `NativeFrameGpuUpdate + 0x3B8` | `entry/facts.cpp kReplay.endFrameDeviceTail` |
