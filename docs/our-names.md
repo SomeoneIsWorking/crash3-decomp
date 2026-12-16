@@ -94,6 +94,22 @@ where it has one; the morph draw steps are the object draw-step table's odd entr
 | `0x80068F00` | `g_ScreenShake` | data | `entry/facts.cpp kReplay.screenShake` |
 | `0x80068F1C` | `g_FrameFlags` | data | `entry/facts.cpp kReplay.frameFlags` |
 
+## Title scene and save names
+
+The title scene's objects and the save (`docs/notes/front-end.md`), named as Crash 2's map names the same routine.
+
+| address | added as | kind | port source |
+|---|---|---|---|
+| `0x80014B04` | `Nsf_LookupEid` | func | `entry/facts.cpp kFrontEnd.lookupEid` |
+| `0x80014BC8` | `Nsf_OpenLevel` | func | `entry/facts.cpp kFrontEnd.openLevel` |
+| `0x80017CA8` | `Save_RunCommand` | func | `docs/notes/front-end.md` |
+| `0x8001A42C` | `Obj_Spawn` | func | `entry/facts.cpp kFrontEnd.objSpawn` |
+| `0x8002FCA0` | `Sys_ResetGameInfo` | func | `entry/facts.cpp kFrontEnd.resetGameInfo` |
+| `0x80035D08` | `Gool_OpMisc` | func | `docs/notes/front-end.md` |
+| `0x800376F8` | `Gool_OpSpawn` | func | `docs/notes/front-end.md` |
+| `0x8005C014` | `g_SaveName` | data | `entry/facts.cpp kFrontEnd.name` |
+| `0x80068EF8` | `g_GoolGlobals` | data | `entry/facts.cpp kFrontEnd.globals` |
+
 ## Code sites
 
 Addresses inside a function the port stops at, returns to or patches; not symbols.
