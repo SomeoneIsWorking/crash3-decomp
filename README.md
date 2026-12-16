@@ -19,6 +19,19 @@ disc/SCUS_942.44
 The config carries the file's SHA-1 (`ffa9252384eb16ce5ae14061bb87c86701ab4893`) and splat refuses a mismatch. The
 disc's `DRAGON/SPYRO.EXE` is a different program and is not split here.
 
+## Progress
+
+Counted by re-harness's `tools/decomp_progress.py` over the split: C is functions written in matched C, by count and by code bytes; named is functions the symbol map names; noted is functions a doc under `docs/` describes.
+
+<!-- progress -->
+| image | functions | C | C (bytes) | named | noted |
+|---|---:|---:|---:|---:|---:|
+| scus_942.44 | 831 | 0.0 % | 0.0 % | 5.8 % | 11.2 % |
+| **all** | **831** | **0.0 %** | **0.0 %** | **5.8 %** | **11.2 %** |
+
+As of 2026-12-16.
+<!-- /progress -->
+
 ## Split
 
 ```
