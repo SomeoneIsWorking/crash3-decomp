@@ -44,7 +44,7 @@ Statuses: ✅ `re-verified` · 🟡 `re-partial` · 🔬 `in-progress` · ⬜ `t
 - status: re-partial
 - deps: CRASH3-03
 - evidence: Real SCUS_942.44 emits 986 candidates from 297 static seeds with zero overlays under clean psxport `8611d756` (emitter 2026-08-24.2). Generated execution and the independent Mednafen CPU agree 34/34 at each of eight calls: 0x800112B8, 0x80011628, game main 0x80048AA0, 0x800154AC, 0x8004BFBC, 0x8004F37C, 0x8004F914, and 0x80048C38. Call eight is the measured addiu-a0-1/syscall-0 wrapper. At step 75963 the oracle records Cause `0x20` and EPC `0x80048C3C`; the shipping HLE retains that record, returns prior IRQ 1, disables delivery, and both CPUs pop the Status mode stack once to resume at `0x80048C40`. Their first post-return state then agrees 34/34 at dynamic BIOS dispatch PC `0xB0`. The 16/16 suite includes altered-frontier, out-of-text seed, 7/8 short-window, repeated-target, altered-register, wrong-syscall-target, and wrong-selector refusals.
-- where: frozen evidence only; the static translator, seeds, and boundary tests were deleted by the execution migration and are not restored. The typed runtime facts it bound live in `titles/crash3/executable.json` and `titles/crash3/entry/facts.cpp`.
+- where: frozen evidence only; the static translator, seeds, and boundary tests were deleted by the execution migration and are not restored. The typed runtime facts it bound live in `titles/crash3/entry/facts.cpp`.
 - gap: Equality is proven from entry through the first post-syscall B0 dispatch boundary. The B0 HLE call itself, later BIOS/hardware boot, frame output, and the remaining 978 emitted bodies are unverified.
 - notes: Static discovery counts are not execution provenance; only nine addresses are execution-proven. Preserve this measurement without extending the static path. The crt0 decoder's structural libcInit slot 0x800112B8 is not an A(39h) thunk in SCUS_942.44; do not apply the A0 modeled-return path to it.
 
@@ -54,17 +54,16 @@ Statuses: ✅ `re-verified` · 🟡 `re-partial` · 🔬 `in-progress` · ⬜ `t
 - status: re-partial
 - deps: CRASH3-01
 - evidence: Verified SCUS_942.44 contains canonical libetc VSync at `[0x8004B2A8,0x8004B3F0)`. The tracked body SHA-256 is `9de0bd51589e40ceb1c85119f26f3a0ab8ffd90e8435df340c529444e8a52e80`. The executable gate retains altered entry/body controls, and the exact-pinned asset-free contract test proves the production platform owner returns a typed `FrameBoundary`.
-- where: `titles/crash3/executable.json`, `game/frame/frame_driver.*`, `crash::Runtime::registerOverrides` (`StockVSync`)
+- where: `titles/crash3/entry/facts.cpp`, `game/frame/frame_driver.*`, `crash::Runtime::registerOverrides` (`StockVSync`)
 - gap: Reached live through Lightrec at both GpuUpdate sites (CRASH3-FRAME).
 - notes: The address is a Crash 3 fact; neither Crash 1 nor Crash 2 addresses are reusable.
 
 ### CRASH3-FRAME — recover one complete native-owned frame step
 - status: re-verified
 - deps: CRASH3-04, CRASH3-VSYNC
-- evidence: CoreLoop `[0x8001166C,0x80011F68)` resumes at `0x800116D8`; GpuUpdate `[0x80016634,0x80016CE8)` is called at `0x80011EFC` and returns to `0x80011F04`, where the transition override ends the host frame (Crash 1's design; issue 0028). Waits at `0x80016AA8`/`0x80016AD4` run only while fewer than two vblank callbacks (`0x80017AD0`, `gp+0x70`) have passed since the last stamp (`0x80016A8C`), so the two frames after a load (`0x80061054` non-zero keeps the displayed record's stamp) commit the fields up to their VBlank. Init programs CNT2 with target `0x1010`. The level loader's wait `FUN_80012EAC` calls the page-load service `FUN_80012CBC(-1)` (returns to `0x80012F08`) and draws a loading frame through GpuUpdate(1) only once `gp+0x70` differs from `displayed->0x1C`, while `0x800691FC` (loading frame count, -1 when done) is non-negative; the VBlank callback only runs between host frames, so that poll ends the host frame (`FrameProgram::loaderPoll`, one field when it was waiting).
-- where: `titles/crash3/executable.json` `runtime.native_frame`, `titles/crash3/entry/facts.cpp`, `game/frame/frame_driver.*`
+- evidence: CoreLoop `[0x8001166C,0x80011F68)` resumes at `0x800116D8`; GpuUpdate `[0x80016634,0x80016CE4)` is called at `0x80011EFC` and returns to `0x80011F04`, where the transition override ends the host frame (Crash 1's design; issue 0028). Waits at `0x80016AA8`/`0x80016AD4` run only while fewer than two vblank callbacks (`0x80017AD0`, `gp+0x70`) have passed since the last stamp (`0x80016A8C`), so the two frames after a load (`0x80061054` non-zero keeps the displayed record's stamp) commit the fields up to their VBlank. Init programs CNT2 with target `0x1010`. The level loader's wait `FUN_80012EAC` calls the page-load service `FUN_80012CBC(-1)` (returns to `0x80012F08`) and draws a loading frame through GpuUpdate(1) only once `gp+0x70` differs from `displayed->0x1C`, while `0x800691FC` (loading frame count, -1 when done) is non-negative; the VBlank callback only runs between host frames, so that poll ends the host frame (`FrameProgram::loaderPoll`, one field when it was waiting).
+- where: `titles/crash3/entry/facts.cpp`, `game/frame/frame_driver.*`
 - gap: none for the frame step.
-- notes: Body hashes in `executable.json` are checked by `tools/verify_executable.py`.
 
 ### CRASH3-WORLD — the world renderer and its screen test
 - status: re-partial
