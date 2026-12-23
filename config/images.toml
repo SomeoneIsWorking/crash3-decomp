@@ -1,0 +1,9 @@
+# The image and its map, as symbol-constants reads them for the PC port.
+
+[[image]]
+file = "SCUS_942.44"
+symbols = "config/symbols/scus_942.44.txt"
+sections = [
+  { name = "scus_942.44", start = 0x80010000, size = 0x51000, execute = true },
+  { name = ".bss", start = 0x80061000, size = 0xDA78, execute = false },
+]

@@ -4,7 +4,7 @@ Read from the executable in Ghidra and observed in the psx-crash port (store wat
 
 ## Request to load
 
-- The frame loop `NativeFrameCoreLoop` (0x8001166C) reads the request word 0x80060AC0 at 0x80011938. When it is not
+- The frame loop `Sys_MainLoop` (0x8001166C) reads the request word 0x80060AC0 at 0x80011938. When it is not
   -1 it calls the level load 0x80014BC8 at 0x800119E4 with a0 = 0x80061030 and a1 = the request.
 - The level load writes -1 to the request, a1 to the scene id 0x80060ABC and to a0 + 4, then runs each subsystem's
   init from its loop at 0x800150C0 (return address 0x800150D8).
@@ -13,7 +13,7 @@ Read from the executable in Ghidra and observed in the psx-crash port (store wat
 - Slot 6 is `LDAT`; its init is 0x80021084. It compares the level id of the loaded NSD, `*(*(0x80061044) + 8)`, with
   the scene id and, when they differ, branches to 0x800210FC, a `j .` to itself. A request for a scene whose NSD is
   not the one loaded therefore never returns.
-- The scene table `FrameSceneTable` (0x8006C4D8) has no row for scenes 0 and 1 (both zero), so no NSD loads for them.
+- The scene table `g_LevelFiles` (0x8006C4D8) has no row for scenes 0 and 1 (both zero), so no NSD loads for them.
   A request for scene 0 after a level is loaded ends in the `LDAT` trap.
 
 ## GOOL writes
@@ -25,7 +25,7 @@ Read from the executable in Ghidra and observed in the psx-crash port (store wat
 - Op 0x1C calls 0x80035D08(object, word). Its sub-op `(word >> 20) & 0xF == 0xC` stores `value >> 8` to the scene
   request at 0x80036798: GOOL code is what asks for a level.
 - Op 0x1F pushes `(val(B) + *(0x1F800050)) mod val(A)`. Scratchpad 0x50 is a copy of the frame counter 0x80069034,
-  which `NativeFrameGpuUpdate` advances while state + 0x84 has bit 0x1000.
+  which `Gfx_EndFrame` advances while state + 0x84 has bit 0x1000.
 - Op 0x20 pushes global `G[val(A) >> 8]` from the table at `*(0x1F800058)` (0x80068EF8); op 0x21 stores one.
 
 ## Scene 0x3A after a warp

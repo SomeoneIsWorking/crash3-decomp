@@ -3,11 +3,11 @@
 Read from the executable in Ghidra and its disassembly; checked in the psx-crash port's draw replay (each real
 frame's section run again at t = 1 and its ordering table compared word for word with the real frame's).
 
-## `NativeFrameCoreLoop` (0x8001166C), one iteration
+## `Sys_MainLoop` (0x8001166C), one iteration
 
 1. The pause menu and the scene request (0x80060AC0; see `scene-loads.md`). A request of -2 reloads the checkpoint
    through `Sys_LoadCheckpoint` after the level load.
-2. Entry paging `LoaderPollService(-1)` (0x80012CBC).
+2. Entry paging `Nsf_UpdatePaging(-1)` (0x80012CBC).
 3. When the frame flags 0x80068F1C lack 0x40000000: `Cam_Update` 0x80028A78 (only while the pause word 0x44 is 0),
    then `Gfx_UpdateView` 0x80018A54, called at 0x80011A4C. With 0x40000000 set the ordering table is reset
    (`Gfx_ResetOt` 0x8003AC44 on build buffer + 0x20, 0x800 slots) and `Obj_UpdateAll` runs here instead, before the
@@ -27,11 +27,11 @@ frame's section run again at t = 1 and its ordering table compared word for word
    0x80060A98 and for 0x800691E0 with 0x80060A9C (each draws the queue again through that scene into a viewport);
    both scene words are then zeroed. Scratchpad restored.
 9. The list at build buffer + 0x209C, each entry's object drawn by 0x8001C824.
-10. `NativeFrameGpuUpdate(0)` 0x80016634, called at 0x80011EFC.
+10. `Gfx_EndFrame(0)` 0x80016634, called at 0x80011EFC.
 
 Buffers: displayed 0x80061A7C, drawing 0x80061A80, building 0x80061A84. `Gfx_QueueObject` is 0x8001B7A0.
 
-## `NativeFrameGpuUpdate` (0x80016634)
+## `Gfx_EndFrame` (0x80016634)
 
 Advances the frame counter 0x80069034 and, while the pause word 0x8006087C is 0, steps the fade level 0x800690A0
 by 0x800690A4. The sound update 0x80034310 is called at 0x800169F4 (the block from 0x800169EC is where the device
@@ -48,7 +48,7 @@ angles +0x6C, scale +0x78, animation +0xE8 and frame +0xEC. The camera is at 0x8
 ## `Sys_LoadCheckpoint` (0x80030388)
 
 Kills the current zone's objects, restores the entity flags (0x300 words to 0x8006B688), the frame counter (0) and the
-zone, camera path and progress from a continue block, the camera placed by `Cam_MoveAlongPath` 0x800215E8 (Crash 2's 0x800200A8). Its callers: `NativeFrameCoreLoop` at 0x80011A08
+zone, camera path and progress from a continue block, the camera placed by `Cam_MoveAlongPath` 0x800215E8 (Crash 2's 0x800200A8). Its callers: `Sys_MainLoop` at 0x80011A08
 after a -2 request, 0x800307F4 (at 0x80030898) and the GOOL op 0x1C handler 0x80035D08 (at 0x80036680), the last
 two without a scene request.
 

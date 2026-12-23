@@ -26,10 +26,10 @@ Counted by re-harness's `tools/decomp_progress.py` over the split: C is function
 <!-- progress -->
 | image | functions | C | C (bytes) | named | noted |
 |---|---:|---:|---:|---:|---:|
-| scus_942.44 | 831 | 0.0 % | 0.0 % | 5.8 % | 11.2 % |
-| **all** | **831** | **0.0 %** | **0.0 %** | **5.8 %** | **11.2 %** |
+| scus_942.44 | 838 | 0.0 % | 0.0 % | 7.8 % | 11.9 % |
+| **all** | **838** | **0.0 %** | **0.0 %** | **7.8 %** | **11.9 %** |
 
-As of 2026-12-16.
+As of 2026-12-23.
 <!-- /progress -->
 
 ## Split
@@ -46,9 +46,10 @@ Output goes to `asm/` and `build/`, both gitignored. splat is pinned in `pyproje
 |---|---|
 | `config/scus_942.44.yaml` | the splat config |
 | `config/symbols/scus_942.44.txt` | the symbol map, splat `symbol_addrs` format |
+| `config/images.toml` | the image and its map, as [symbol-constants](https://github.com/SomeoneIsWorking/symbol-constants) turns them into the port's constants |
 | `docs/re-frontier.md` | the ordered RE evidence chain (`re_frontier.py`) |
 | `docs/notes/` | behaviour notes on guest routines |
-| `docs/our-names.md` | where each name comes from, and the code sites the port uses |
+| `docs/our-names.md` | where each name comes from |
 | `docs/prior-art.md` | other Crash 3 work, licences and what we take |
 
 Notes cite psx-crash paths (`game/...`, `titles/...`, `docs/issues/...`) where a port owner or an issue holds the
