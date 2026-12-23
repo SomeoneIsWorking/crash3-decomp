@@ -34,8 +34,8 @@ The vertex routine's address is kept at scratchpad 0x380; the cell drawer stays 
 
 ## Rows
 
-The near half calls 0x8004420C for rows 0..0x18 (`$s1` = row << 8), each row's first and last column the byte pair at
-0x8005D31C + 2 × row; the far half calls 0x8004447C for rows 0x30 down to 0x18, reading the pair at
+The near half (0x8004419C) calls 0x8004420C for rows 0..0x18 (`$s1` = row << 8), each row's first and last column the byte pair at
+0x8005D31C + 2 × row; the far half (0x80044448, after the near row routine) calls 0x8004447C for rows 0x30 down to 0x18, reading the pair at
 0x8005D37E − 2 × row swapped (the near table's pair for row 0x31 − row, so row 0x18 reads the terminating (0, 0)).
 The pairs trace a circle of radius 24 cells: (19, 29), (16, 32), ... (0, 48) at row 24. The two row routines are mirror
 images; the near one:

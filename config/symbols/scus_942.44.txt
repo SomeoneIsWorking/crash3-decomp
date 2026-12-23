@@ -67,6 +67,7 @@ Gfx_WorldGlowDrawQuad = 0x80042F70; // type:label
 Gfx_WorldUnderwaterSetup = 0x80043004; // type:label
 Gfx_DrawWaterGrid = 0x80043FFC; // type:func
 Gfx_WaterRowNear = 0x8004420C; // type:func
+Gfx_WaterFarRows = 0x80044448; // type:label
 Gfx_WaterRowFar = 0x8004447C; // type:func
 Gfx_WaterVertexAcross = 0x80044674; // type:func
 Gfx_WaterVertexAlong = 0x800446B0; // type:label
