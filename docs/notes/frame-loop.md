@@ -26,7 +26,7 @@ frame's section run again at t = 1 and its ordering table compared word for word
    0x80011D98; then, when the loading-frame count 0x800691FC is -1, 0x8001CD80 for 0x800690C4 with the scene in
    0x80060A98 and for 0x800691E0 with 0x80060A9C (each draws the queue again through that scene into a viewport);
    both scene words are then zeroed. Scratchpad restored.
-9. The list at build buffer + 0x209C, each entry's object drawn by 0x8001C824.
+9. The list at build buffer + 0x209C, each entry's object drawn by `Gfx_DrawText` 0x8001C824.
 10. `Gfx_EndFrame(0)` 0x80016634, called at 0x80011EFC.
 
 Buffers: displayed 0x80061A7C, drawing 0x80061A80, building 0x80061A84. `Gfx_QueueObject` is 0x8001B7A0.

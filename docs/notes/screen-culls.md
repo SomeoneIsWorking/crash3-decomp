@@ -3,8 +3,8 @@
 Read from the retail executable's disassembly.
 
 The packed screen bound 0x00D90200 (217 << 16 | 512, Crash 2's world bound) is built inline by `lui`/`ori` pairs at
-ten sites: 0x8003CD38, 0x8003DD80, 0x8003EDB8, 0x8003EEB0, 0x8003FE14, 0x8003FF00, 0x8004103C, 0x800436AC, 0x8004411C
-and 0x800453F0.
+eleven sites: 0x8003CD38, 0x8003DD80, 0x8003EDB8, 0x8003EEB0, 0x8003FE14, 0x8003FF00, 0x8004103C, 0x8004350C, 0x800436AC,
+0x8004411C and 0x800453F0.
 
 At 0x8003CD38 the routine projects three corners and rejects the polygon (branch to 0x8003CDB8, its loop's next
 entry) when every corner is past the same edge, as Crash 2's world projectors do: `nor` of the three SXY words less
@@ -17,9 +17,10 @@ Where each site is (addresses as SCUS_942.44 places them):
 | site | routine | reached from | draws |
 |---|---|---|---|
 | 0x8004103C | `Gfx_DrawWorlds` 0x80040ED8 (`world-renderer.md`) | core loop 0x80011C04 | the world's sort list |
-| 0x800436AC | 0x80043310 | core loop 0x80011CC0, scene flag 0x400000 and scene + 0x98 set | a scene effect after the world |
+| 0x8004350C | `Gfx_DrawStars` 0x80043310 | core loop 0x80011CC0, scene flag 0x400000 and scene + 0x98 set | the stars (`terrain.md`) |
+| 0x800436AC | `Gfx_DrawTerrain` 0x800435DC | core loop 0x80011D68, scene flag 0x10000000 | the plane levels' ground and N. Gin's moon (`terrain.md`) |
 | 0x8004411C | 0x80043FFC | core loop 0x80011CE4, scene flag 0x1000000 | the water grid (`water-grid.md`) |
-| 0x800453F0 | 0x800452A0 | core loop 0x80011D18, scene flag 0x1000000, not levels 0xE or 0x1C | a scene effect after the world |
+| 0x800453F0 | `Gfx_DrawBuoys` 0x800452A0 | core loop 0x80011D18, scene flag 0x1000000, not levels 0xE or 0x1C | the jet-ski levels' lane markers (`terrain.md`) |
 | 0x8003EDB8, 0x8003EEB0 | the model drawer from 0x8003E040 (0x8003E520 is the glow scenes' scene + 0x2C routine) | object draw paths | objects |
 | 0x8003FE14, 0x8003FF00 | 0x8003F944 (0x8003FA00 is the underwater scenes' scene + 0x2C routine) | 0x8003F7B8 | objects |
 | 0x8003DD80 | 0x8003D078 | 0x8003EBE4 in 0x8003E000 | objects |
@@ -52,7 +53,7 @@ after each `lui` to 0x3FF; the box test's `addiu $a2, $a2, -0x200` at 0x8003E024
 - The scene effects: the jet-ski level 0x0D fills 2778 more pixels of its right margin with the sea, which stops at a
   jagged edge without it; nothing else changes. Raised one at a time, all of it is 0x80043FFC's (its bound is the word
   it stores at scratchpad 0x38C, which its cell routines 0x8004420C, 0x8004447C, 0x80044674 and 0x80044878 read);
-  0x800452A0's and 0x80043310's (scene 0x02) change nothing in the scenes tried. The left edge is the sign bit, so a
+  0x800452A0's and 0x80043310's (scene 0x02) change nothing in the scenes tried, which left out the terrain's. The left edge is the sign bit, so a
   bound cannot show it.
 - The object box test and the model drawers' triangle test: no margin pixel changes in any of the five scenes. With
   both raised, the game's own timing changes (the extra guest drawing), so later frames differ everywhere: 0x04 is
