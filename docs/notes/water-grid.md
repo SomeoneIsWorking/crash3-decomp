@@ -97,3 +97,11 @@ across far: the corner itself), then:
 Only the cell test uses the bound at scratchpad 0x38C, as the world's projectors do: the left edge is the SXY sign bit,
 so a bound cannot widen it. Because the walk's start and end depend on which cells are culled, a wider test changes
 the cells visited, the column cache and the GTE as well as the packets.
+
+## The wake
+
+`Gfx_DrawWake` 0x8005D370, called by the core loop at 0x80011D48 after the grid while the scene's flags `g_SceneFlags`
+0x80067A28 (scene + 0x378) have 0x1000000, not in levels 0xE and 0x1C, draws the jet ski's wake. `g_WakePoints` 0x800677E8
+(scene + 0x138) is the newest point's offset into a ring of 0x200 bytes at scene + 0x140, eight points of 0x40 bytes; scene +
+0x13C names the frame's lists. The jet ski's object moves the ring on in its update, which runs after the draw, so a
+picture shows the points of the tick before.

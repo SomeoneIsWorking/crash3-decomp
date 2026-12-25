@@ -58,6 +58,8 @@ after each `lui` to 0x3FF; the box test's `addiu $a2, $a2, -0x200` at 0x8003E024
 - The object box test and the model drawers' triangle test: no margin pixel changes in any of the five scenes. With
   both raised, the game's own timing changes (the extra guest drawing), so later frames differ everywhere: 0x04 is
   out of phase 150 frames on.
+  Other scenes do show it: past the 4:3 columns whole objects are missing, those the box test leaves out (the opening
+  0x28, the tents of 0x1D).
 
 ## The world's sort list
 

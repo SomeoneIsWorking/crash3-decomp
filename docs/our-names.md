@@ -22,6 +22,7 @@ Sony's names. What each name rests on:
 | `Gfx_ObjectBoxTest` | the object box test `Gfx_QueueObject` puts in a packet: `docs/notes/screen-culls.md` |
 | `Gfx_Morph*`, `g_ObjectDrawSteps` | `docs/notes/frame-loop.md`, "Animation"; the steps are the draw-step table's odd entries in order |
 | `Gfx_DrawWorlds`, `Gfx_World*`, `g_WorldDepthShifts` | `docs/notes/world-renderer.md`: a mode's setup, projectors and drawers, the link tails; the shift table's 32 bytes equal Crash 2's |
+| `Gfx_DrawWake`, `g_WakePoints`, `g_SceneFlags` | `docs/notes/water-grid.md`, "The wake" |
 | `Gfx_DrawTerrain`, `Gfx_DrawStars`, `Gfx_DrawBuoys` | `docs/notes/terrain.md` |
 | `Gfx_DrawWaterGrid`, `Gfx_Water*`, `g_WaterRowColumns` | `docs/notes/water-grid.md` |
 | `g_SinTable` | its 1,025 halfwords equal Crash 2's |
