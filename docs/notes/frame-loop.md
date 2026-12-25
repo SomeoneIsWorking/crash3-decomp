@@ -31,6 +31,23 @@ frame's section run again at t = 1 and its ordering table compared word for word
 
 Buffers: displayed 0x80061A7C, drawing 0x80061A80, building 0x80061A84. `Gfx_QueueObject` is 0x8001B7A0.
 
+## The other order: `g_FrameFlags` 0x40000000
+
+Set on the motorcycle levels (0x14, 0x15, 0x20, 0x25) and the plane levels (0x13, 0x17, 0x1F), from their first frame on: the flags'
+reset word 0x80068F08 is GOOL global 4, which the levels' scripts write. The view is then made inside the object walk: the
+camera message function 0x80027D6C, given message 0xB00, runs `Cam_Update` and `Gfx_UpdateView` at once (unless 0x80068F3C
+is above 0x100). GOOL sends it through 0x80037A00.
+
+## What `Gfx_UpdateView` reads that moves within the frame
+
+- The screen shake, which it steps (Crash 2's rule).
+- The streaks' scroll, `g_StreakScroll` 0x80067714 (two halfwords and a word, then the same three as they step), while
+  scene flag 0x10 is set and `g_Paused` is 0: copied and stepped by property 0x1B5's velocity (0x80022220), as in Crash 2.
+  Set in 0x17, one of the plane levels.
+- The two lamps of the glow levels (scene flags 0x800004): the objects named by GOOL globals 120 (0x800690D8) and 54
+  (0x80068FD0), whose places less the camera's go to scene + 0x58 and + 0x50. An object the walk updates after the view was made
+  lights the frame from where it stood the tick before.
+
 ## `Gfx_EndFrame` (0x80016634)
 
 Advances the frame counter 0x80069034 and, while the pause word 0x8006087C is 0, steps the fade level 0x800690A0

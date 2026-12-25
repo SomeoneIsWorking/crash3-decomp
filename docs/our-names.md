@@ -23,7 +23,7 @@ Sony's names. What each name rests on:
 | `Gfx_DrawTerrain`, `Gfx_DrawStars`, `Gfx_DrawBuoys` | `docs/notes/terrain.md` |
 | `Gfx_DrawWaterGrid`, `Gfx_Water*`, `g_WaterRowColumns` | `docs/notes/water-grid.md` |
 | `g_SinTable` | its 1,025 halfwords equal Crash 2's |
-| `g_CurrentZone`, `g_Player`, `g_Camera`, `g_ObjPool`, `g_BuildBuffer`, `g_DisplayBuffer`, `g_FrameFlags`, `g_ScreenShake`, `g_Paused`, `g_CameraCutGo`, `g_UseCd`, `g_Quit`, `g_LevelId`, `g_LevelRequest`, `g_LevelFiles`, `g_VblankCount`, `g_LoadingFrames` | Crash 2's word of that name, or the notes above |
+| `g_CurrentZone`, `g_Player`, `g_Camera`, `g_ObjPool`, `g_BuildBuffer`, `g_DisplayBuffer`, `g_FrameFlags`, `g_ScreenShake`, `g_StreakScroll`, `g_Paused`, `g_CameraCutGo`, `g_UseCd`, `g_Quit`, `g_LevelId`, `g_LevelRequest`, `g_LevelFiles`, `g_VblankCount`, `g_LoadingFrames` | Crash 2's word of that name, or the notes above |
 | `Libcd*`, `VsyncQueryCounter` | the words `CD_init` clears and `VSync(-1)` returns; Sony's names for them are not known |
 
 A label (`type:label`) is a place inside a handwritten routine that another one jumps to: the world renderer's modes hand

@@ -128,6 +128,7 @@ g_DisplayBuffer = 0x80061A7C;
 g_BuildBuffer = 0x80061A84;
 g_Camera = 0x80065CF0;
 g_CurrentZone = 0x80065D5C;
+g_StreakScroll = 0x80067714;
 g_ObjPool = 0x80068E9C;
 g_GoolGlobals = 0x80068EF8;
 g_ScreenShake = 0x80068F00;
