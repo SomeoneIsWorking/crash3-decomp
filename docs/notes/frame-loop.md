@@ -99,3 +99,17 @@ and each handler has its Crash 2 counterpart's shape (crash2-decomp `docs/notes/
 | 0x20 | 6 | 0x80024AD4 | eases to the path at 0x8005C76C over the count 0x8005C6A8 from the position saved at 0x8005C6B0 |
 | 0x40 | 7 | 0x80024E80 | follows the current path until the go byte is set; then `Cam_MoveAlongPath` 0x800215E8 puts it on the prepared path of another zone (0x8005C76C..0x8005C774) and the mode returns to 0x10: a cut |
 | 0x100 | 9 | 0x80024F54 | walks the zones' paths (0x800284E8) until one is found, puts it there, mode 0x10, all in one call: a cut |
+
+## Lines a script draws
+
+GOOL op 0x51 (`Gool_OpLine` 0x80039C78, a place in `Gool_Run` 0x80038E28 that ends with a jump back to its loop) asks
+`Gool_OperandAddress` 0x80038B40 for the addresses of two of the object's vectors, projects them and links a line between
+them straight into the ordering table, in the colours at the object's +0x28 (five words). At 0x80039C94, where the second
+call returns, `$v1` and `$v0` hold the two addresses and `$s0` the object. In the level files the op stands in BarOC,
+ZeppC, VLAOC, FruiC and PartC, mostly as `0x51E17E08`: from the position (+0x60) to the vector at +0x9C, a shot's trace
+in the plane levels 0x17 and 0x1F.
+
+## The clock of an object's textures
+
+`Gfx_QueueObject` gives a model's packet the clock its animated textures step by (packet + 0x18): the frame counter
+0x80069034, or the object's own word +0xE4 when bit 0x100000 of its word 0xAC is set.

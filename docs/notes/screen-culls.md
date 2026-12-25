@@ -31,9 +31,9 @@ The model drawers test each triangle the same way (after an NCLIP when bit 28 of
 ## Object box test
 
 0x8001B7A0 stores the packet's visibility test at packet + 0x24: `D_8003E034` (always visible, `t8` 0) when bit
-0x40000 of the object's word 0xAC is set, otherwise `D_8003DEF4`. The object draw paths call it with `jalr $t8`
+0x40000 of the object's word 0xAC is set, otherwise `Gfx_ObjectBoxTest` 0x8003DEF4. The object draw paths call it with `jalr $t8`
 (0x8003D30C, 0x8003DC68, 0x8003E724, 0x8003F310, 0x8003FC64) and skip the model when `t8` comes back nonzero. It is
-Crash 2's 0x80041D14 in quarter units:
+Crash 2's `Gfx_ObjectBoxTest` in quarter units:
 
 - `$v1` is the scratchpad; the test keeps the caller's `$ra` at 0x64 and reads the box corner from 0x118 (packed
   x, y) and 0x11C (z). The extent is 0x1FE0 on each axis, x masked by `$t2`, `$t9` = 0x1FE00000 throughout.
