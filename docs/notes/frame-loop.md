@@ -73,8 +73,9 @@ two without a scene request.
 
 - The pose fetch 0x8001B0BC(object, object + 0x78) is Crash 2's `func_8001A4A4`: when the animation +0xE8 is a vertex
   animation (first byte 1) it calls 0x8001B524(object, block + 0x20, block + 0x24) for the frame's two vertex frames
-  (block = object +8) and opens the model entry named at the first frame + 0xC. Only logic paths call it (0x8001E7E4,
-  0x8001F0F0, 0x800369EC).
+  (block = object +8) and opens the model entry the animation names at +0xC, whose address goes to block + 0x28. A
+  vertex frame names no model (Crash 2's does, at +0x10): its +0xC is 0. +0x10 is its vertex count. The animation's
+  +0x10 names the entry that holds its frames. Only logic paths call it (0x8001E7E4, 0x8001F0F0, 0x800369EC).
 - `Gfx_QueueObject` 0x8001B7A0, vertex kind 1: the packet takes the block's frames at +0x30 and +0x34 and its object at
   +0x10. One frame twice takes the light mode's single step (table 0x8005C270, even entries) and packet flags
   0x40000000; two frames take the morph step (odd entries: 0x8003D36C, 0x8003D748, 0x8003D788, 0x8003D80C,
