@@ -18,6 +18,7 @@ Sony's names. What each name rests on:
 | `Nsf_LookupEid`, `Nsf_OpenLevel`, `Save_RunCommand`, `Gool_*`, `g_SaveName`, `g_GoolGlobals`, `g_LevelProgress` | `docs/notes/front-end.md`, `docs/notes/scene-loads.md` |
 | `Gool_ChangeState` | the routine GOOL's change of state calls (0x80037BEC, Crash 2's `Gool_OpGoToState`) with the object, the state, a count and the arguments: it stores the state at 0x1C and sets the object up from the entry's state record |
 | `g_MonoSound`, `g_SfxVolume`, `g_MusicVolume` | GOOL globals 33 to 35, which the pause menu's sound page writes: 0x8003328C gives both sides one volume while the first is not 0, and 0x80034310 passes on the other two when they change, as Crash 2's `Snd_Update` |
+| `Nsf_OpenEntry`, `Zone_QueueEntities`, `Zone_QueueDrawLists`, `Zone_RunEntityQueue`, `g_EntityQueue`, `g_EntityQueueCount` | instruction for instruction Crash 2's 0x80014260, 0x8001A054, 0x8001A13C and 0x8001A23C on the same 12-byte rows; the next word the code names after the queue is 0x80067E40, 86 rows on |
 | `Gool_Run`, `Gool_OperandAddress`, `Gool_OpLine` | the script interpreter's loop, its operand's address (`$v0`) and the op that draws a line between two vectors: `docs/notes/frame-loop.md`, "Lines a script draws" |
 | `Gfx_ObjectBoxTest` | the object box test `Gfx_QueueObject` puts in a packet: `docs/notes/screen-culls.md` |
 | `Gfx_Morph*`, `g_ObjectDrawSteps` | `docs/notes/frame-loop.md`, "Animation"; the steps are the draw-step table's odd entries in order |
